@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaCrudApp.UI.ViewModels"
+        xmlns:views="using:AvaloniaCrudApp.UI.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+        x:Class="AvaloniaCrudApp.UI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Библиотека CRUD MDI"
+        Background="#1E1E1E"
+        Foreground="#DCDCDC">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Меню -->
+        <views:MenuView Grid.Row="0" DataContext="{Binding Menu}"/>
+        
+        <!-- Основной лейаут -->
+        <views:MainLayoutView Grid.Row="1" DataContext="{Binding MainLayout}"/>
+    </Grid>
+</Window>

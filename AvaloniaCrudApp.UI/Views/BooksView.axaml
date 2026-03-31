@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaCrudApp.UI.ViewModels"
+             x:Class="AvaloniaCrudApp.UI.Views.BooksView"
+             x:DataType="vm:BooksViewModel">
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="#2D2D30" Padding="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="Добавить" Command="{Binding AddCommand}"/>
+                <Button Content="Редактировать" Command="{Binding EditCommand}"/>
+                <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
+            </StackPanel>
+        </Border>
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Items}" 
+                  SelectedItem="{Binding SelectedItem}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding BookId}" Width="60"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Страницы" Binding="{Binding Pages}" Width="100"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author.Name}" Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

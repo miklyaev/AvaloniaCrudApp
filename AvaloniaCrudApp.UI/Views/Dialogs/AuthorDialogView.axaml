@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaCrudApp.UI.ViewModels.Dialogs"
+        x:Class="AvaloniaCrudApp.UI.Views.Dialogs.AuthorDialogView"
+        x:DataType="vm:AuthorDialogViewModel"
+        Title="{Binding Title}"
+        Width="400" Height="250"
+        WindowStartupLocation="CenterOwner"
+        Background="#1E1E1E"
+        Foreground="#DCDCDC">
+
+    <Grid RowDefinitions="*, Auto" Margin="20">
+        <StackPanel Grid.Row="0" Spacing="15">
+            <TextBlock Text="Имя автора:" FontSize="14"/>
+            <TextBox Text="{Binding Name}" Watermark="Введите имя автора"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="ОК" Command="{Binding CloseCommand}" CommandParameter="{Binding GetResult}" Width="80" HorizontalContentAlignment="Center"/>
+            <Button Content="Отмена" Command="{Binding CloseCommand}" CommandParameter="{x:Null}" Width="80" HorizontalContentAlignment="Center" Background="#3E3E42"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaCrudApp.UI.ViewModels"
+             xmlns:base="using:AvaloniaCrudApp.UI.Views.Base"
+             x:Class="AvaloniaCrudApp.UI.Views.AuthorsView"
+             x:DataType="vm:AuthorsViewModel">
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="#2D2D30" Padding="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="Добавить" Command="{Binding AddCommand}"/>
+                <Button Content="Редактировать" Command="{Binding EditCommand}"/>
+                <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
+            </StackPanel>
+        </Border>
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Items}" 
+                  SelectedItem="{Binding SelectedItem}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding AuthorId}" Width="60"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

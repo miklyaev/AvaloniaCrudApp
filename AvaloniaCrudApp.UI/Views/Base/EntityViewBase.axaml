@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaCrudApp.UI.Views.Base.EntityViewBase"
+             x:CompileBindings="False">
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="#2D2D30" Padding="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="Добавить" Command="{Binding AddCommand}"/>
+                <Button Content="Редактировать" Command="{Binding EditCommand}"/>
+                <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
+            </StackPanel>
+        </Border>
+        <ContentControl Grid.Row="1" Name="PART_Content"/>
+    </Grid>
+</UserControl>

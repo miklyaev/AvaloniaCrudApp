@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AvaloniaCrudApp.UI.ViewModels"
+             xmlns:dock="using:Dock.Avalonia.Controls"
+             xmlns:documents="using:AvaloniaCrudApp.UI.ViewModels.Documents"
+             x:Class="AvaloniaCrudApp.UI.Views.MainLayoutView"
+             x:DataType="vm:MainLayoutViewModel">
+    <Grid ColumnDefinitions="250, 4, *">
+        <!-- Дерево навигации -->
+        <Border Grid.Column="0" Background="#252526" BorderBrush="#3F3F46" BorderThickness="0,0,1,0">
+            <TreeView ItemsSource="{Binding Tree.Nodes}" 
+                      SelectedItem="{Binding Tree.SelectedNode, Mode=TwoWay}">
+                <TreeView.ItemTemplate>
+                    <TreeDataTemplate ItemsSource="{Binding Children}">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Title}" VerticalAlignment="Center" FontSize="13"/>
+                        </StackPanel>
+                    </TreeDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+        </Border>
+
+        <!-- Сплиттер -->
+        <GridSplitter Grid.Column="1" Background="#3F3F46" ResizeDirection="Columns"/>
+
+        <!-- Dock MDI -->
+        <dock:DockControl Grid.Column="2" Layout="{Binding Layout}">
+            <dock:DockControl.DataTemplates>
+                <DataTemplate x:DataType="documents:DocumentViewModel">
+                    <ContentControl Content="{Binding Content}" x:CompileBindings="False"/>
+                </DataTemplate>
+            </dock:DockControl.DataTemplates>
+        </dock:DockControl>
+    </Grid>
+</UserControl>
