@@ -5,8 +5,8 @@
              x:Class="AvaloniaCrudApp.UI.Views.AuthorsView"
              x:DataType="vm:AuthorsViewModel">
     <Grid RowDefinitions="Auto, *">
-        <Border Grid.Row="0" Background="#2D2D30" Padding="10">
-            <StackPanel Orientation="Horizontal" Spacing="10">
+        <Border Grid.Row="0" Classes="EntityToolbar">
+            <StackPanel Orientation="Horizontal" Classes="EntityButtons">
                 <Button Content="Добавить" Command="{Binding AddCommand}"/>
                 <Button Content="Редактировать" Command="{Binding EditCommand}"/>
                 <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
@@ -15,11 +15,10 @@
         <DataGrid Grid.Row="1" ItemsSource="{Binding Items}" 
                   SelectedItem="{Binding SelectedItem}"
                   AutoGenerateColumns="False" IsReadOnly="True"
-                  Margin="10">
+                  Classes="EntityGrid">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding AuthorId}" Width="60"/>
                 <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
-    </Grid>
-</UserControl>
+    </Grid></UserControl>

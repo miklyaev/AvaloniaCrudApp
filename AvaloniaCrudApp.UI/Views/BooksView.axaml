@@ -4,8 +4,8 @@
              x:Class="AvaloniaCrudApp.UI.Views.BooksView"
              x:DataType="vm:BooksViewModel">
     <Grid RowDefinitions="Auto, *">
-        <Border Grid.Row="0" Background="#2D2D30" Padding="10">
-            <StackPanel Orientation="Horizontal" Spacing="10">
+        <Border Grid.Row="0" Classes="EntityToolbar">
+            <StackPanel Orientation="Horizontal" Classes="EntityButtons">
                 <Button Content="Добавить" Command="{Binding AddCommand}"/>
                 <Button Content="Редактировать" Command="{Binding EditCommand}"/>
                 <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
@@ -14,7 +14,7 @@
         <DataGrid Grid.Row="1" ItemsSource="{Binding Items}" 
                   SelectedItem="{Binding SelectedItem}"
                   AutoGenerateColumns="False" IsReadOnly="True"
-                  Margin="10">
+                  Classes="EntityGrid">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding BookId}" Width="60"/>
                 <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
@@ -22,5 +22,4 @@
                 <DataGridTextColumn Header="Автор" Binding="{Binding Author.Name}" Width="200"/>
             </DataGrid.Columns>
         </DataGrid>
-    </Grid>
-</UserControl>
+    </Grid></UserControl>

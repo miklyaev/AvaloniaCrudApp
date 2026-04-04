@@ -6,15 +6,16 @@
         Title="{Binding Title}"
         Width="400" Height="200"
         WindowStartupLocation="CenterOwner"
-        Background="#1E1E1E"
-        Foreground="#DCDCDC">
+        Classes="EntityDialog">
 
-    <Grid RowDefinitions="*, Auto" Margin="20">
-        <TextBlock Grid.Row="0" Text="{Binding Message}" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="14"/>
+    <Grid RowDefinitions="*, Auto" Classes="DialogContainer">
+        <TextBlock Grid.Row="0" Text="{Binding Message}" 
+                   VerticalAlignment="Center" HorizontalAlignment="Center" 
+                   Classes="DialogMessage"/>
         
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-            <Button Content="Да" Command="{Binding CloseCommand}" CommandParameter="{x:True}" Width="80" HorizontalContentAlignment="Center"/>
-            <Button Content="Нет" Command="{Binding CloseCommand}" CommandParameter="{x:False}" Width="80" HorizontalContentAlignment="Center" Background="#3E3E42"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Classes="DialogButtons">
+            <Button Content="Да" Command="{Binding CloseCommand}" CommandParameter="{x:True}" Classes="DialogButton"/>
+            <Button Content="Нет" Command="{Binding CloseCommand}" CommandParameter="{x:False}" Classes="CancelButton"/>
         </StackPanel>
     </Grid>
 </Window>

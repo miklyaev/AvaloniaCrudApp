@@ -7,23 +7,22 @@
         Title="{Binding Title}"
         Width="450" Height="350"
         WindowStartupLocation="CenterOwner"
-        Background="#1E1E1E"
-        Foreground="#DCDCDC">
+        Classes="EntityDialog">
 
-    <Grid RowDefinitions="*, Auto" Margin="20">
-        <StackPanel Grid.Row="0" Spacing="15">
-            <StackPanel Spacing="5">
-                <TextBlock Text="Название книги:" FontSize="14"/>
+    <Grid RowDefinitions="*, Auto" Classes="DialogContainer">
+        <StackPanel Grid.Row="0" Classes="DialogForm">
+            <StackPanel Classes="FormField">
+                <TextBlock Text="Название книги:" Classes="FieldLabel"/>
                 <TextBox Text="{Binding BookTitle}" Watermark="Введите название книги"/>
             </StackPanel>
             
-            <StackPanel Spacing="5">
-                <TextBlock Text="Количество страниц:" FontSize="14"/>
+            <StackPanel Classes="FormField">
+                <TextBlock Text="Количество страниц:" Classes="FieldLabel"/>
                 <TextBox Text="{Binding Pages}" Watermark="Введите количество страниц"/>
             </StackPanel>
             
-            <StackPanel Spacing="5">
-                <TextBlock Text="Автор:" FontSize="14"/>
+            <StackPanel Classes="FormField">
+                <TextBlock Text="Автор:" Classes="FieldLabel"/>
                 <ComboBox ItemsSource="{Binding Authors}" 
                           SelectedItem="{Binding SelectedAuthor}"
                           HorizontalAlignment="Stretch">
@@ -36,9 +35,9 @@
             </StackPanel>
         </StackPanel>
         
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-            <Button Content="ОК" Command="{Binding CloseCommand}" CommandParameter="{Binding GetResult}" Width="80" HorizontalContentAlignment="Center"/>
-            <Button Content="Отмена" Command="{Binding CloseCommand}" CommandParameter="{x:Null}" Width="80" HorizontalContentAlignment="Center" Background="#3E3E42"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Classes="DialogButtons">
+            <Button Content="ОК" Command="{Binding CloseCommand}" CommandParameter="{Binding GetResult}" Classes="DialogButton"/>
+            <Button Content="Отмена" Command="{Binding CloseCommand}" CommandParameter="{x:Null}" Classes="CancelButton"/>
         </StackPanel>
     </Grid>
 </Window>
