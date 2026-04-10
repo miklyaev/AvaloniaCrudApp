@@ -15,8 +15,8 @@
         </StackPanel>
         
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Classes="DialogButtons">
-            <Button Content="ОК" Command="{Binding CloseCommand}" CommandParameter="{Binding GetResult}" Classes="DialogButton"/>
-            <Button Content="Отмена" Command="{Binding CloseCommand}" CommandParameter="{x:Null}" Classes="CancelButton"/>
+            <Button Content="ОК" Command="{Binding CloseCommand}" Classes="DialogButton"/>
+            <Button Content="Отмена" Command="{Binding CancelCommand}" Classes="CancelButton"/>
         </StackPanel>
     </Grid>
 </Window>

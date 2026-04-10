@@ -12,7 +12,11 @@ public partial class AuthorDialogView : ReactiveWindow<AuthorDialogViewModel>
     public AuthorDialogView()
     {
         InitializeComponent();
-        this.WhenActivated(d => d(ViewModel!.CloseCommand.Subscribe(result => Close((object?)result))));
+        this.WhenActivated(d =>
+        {
+            d(ViewModel!.CloseCommand.Subscribe(result => Close((object?)result)));
+            d(ViewModel!.CancelCommand.Subscribe(result => Close((object?)result)));
+        });
     }
 
     private void InitializeComponent()

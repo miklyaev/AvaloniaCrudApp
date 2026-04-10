@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reactive;
 using ReactiveUI;
 using DbService.Models;
+using System.Threading.Tasks;
 
 namespace AvaloniaCrudApp.UI.ViewModels.Dialogs;
 
@@ -36,7 +37,8 @@ public class BookDialogViewModel : DialogViewModelBase
         set => this.RaiseAndSetIfChanged(ref _authors, value);
     }
 
-    public ReactiveCommand<TBook?, TBook?> CloseCommand { get; }
+    public ReactiveCommand<Unit, TBook?> CloseCommand { get; }
+    public ReactiveCommand<Unit, TBook?> CancelCommand { get; }
 
     public BookDialogViewModel(string title, IEnumerable<TAuthor> authors, TBook? book = null) : base(title)
     {
@@ -45,7 +47,13 @@ public class BookDialogViewModel : DialogViewModelBase
         _pages = book?.Pages?.ToString() ?? "";
         _selectedAuthor = book?.Author;
 
-        CloseCommand = ReactiveCommand.Create<TBook?, TBook?>(result => result);
+        CloseCommand = ReactiveCommand.CreateFromTask<Unit, TBook?>(_ => Close());
+        CancelCommand = ReactiveCommand.CreateFromTask<Unit, TBook?>(_ => Task.FromResult<TBook?>(null));
+    }
+
+    private Task<TBook?> Close()
+    {
+        return Task.FromResult(GetResult());
     }
 
     public TBook? GetResult()
