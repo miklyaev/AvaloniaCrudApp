@@ -1,18 +1,103 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- Стили для меню -->
+    <Style Selector="MenuItem">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="6, 4"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border Name="PART_LayoutRoot"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                            <ContentPresenter Name="PART_IconPresenter"
+                                              Content="{TemplateBinding Icon}"
+                                              Width="16"
+                                              Height="16"
+                                              Margin="0,0,8,0"
+                                              VerticalAlignment="Center"
+                                              IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+                            <ContentPresenter Name="PART_HeaderPresenter"
+                                              Content="{TemplateBinding Header}"
+                                              ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Left"
+                                              Grid.Column="1">
+                                <ContentPresenter.Styles>
+                                    <Style Selector="TextBlock">
+                                        <Setter Property="FontSize" Value="{TemplateBinding FontSize}"/>
+                                    </Style>
+                                </ContentPresenter.Styles>
+                            </ContentPresenter>
+
+                            <TextBlock Name="PART_InputGestureText"
+                                       Grid.Column="2"
+                                       Text="{TemplateBinding InputGesture}"
+                                       VerticalAlignment="Center"
+                                       Margin="16,0,0,0"
+                                       Opacity="0.5" />
+
+                            <!-- <Path Name="PART_ChevronPresenter"
+                                  Grid.Column="3"
+                                  Data="M 0 0 L 4 4 L 0 8"
+                                  Stroke="{TemplateBinding Foreground}"
+                                  StrokeThickness="1"
+                                  Margin="8,0,0,0"
+                                  VerticalAlignment="Center"
+                                  /> -->
+                        </Grid>
+                    </Border>
+
+                    <Popup Name="PART_Popup"
+                           IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
+                           IsLightDismissEnabled="True"
+                           OverlayInputPassThroughElement="{Binding $parent[MenuItem]}"
+                           Placement="BottomEdgeAlignedLeft">
+                        <Border Background="#2D2D30"
+                                BorderBrush="#3E3E42"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="2"
+                                BoxShadow="0 4 10 0 #40000000">
+                            <ScrollViewer>
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+        <Setter Property="Background" Value="#3E3E42"/>
+    </Style>
+
+    <Style Selector="MenuItem:selected /template/ Border#PART_LayoutRoot">
+        <Setter Property="Background" Value="#3E3E42"/>
+    </Style>
+
+    <Style Selector="MenuItem > MenuItem">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Padding" Value="10, 6" />
+         <Setter Property="Height" Value="26" />
+    </Style>    
+   
     <!-- Стили для EntityView (представления сущностей) -->
     <!-- Унификация шрифтов и выравнивание -->
-        <Style Selector="Button">
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="FontWeight" Value="Normal"/>
-        </Style>
-        <Style Selector="TextBlock">
-            <Setter Property="FontSize" Value="13"/>
-        </Style>
+    <Style Selector="Button">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
 
-    <!-- Панель с кнопками управления -->
-    <Style Selector="Border.EntityToolbar">
+    <!-- Панель с кнопками управления -->    <Style Selector="Border.EntityToolbar">
         <Setter Property="Background" Value="#2D2D30"/>
         <Setter Property="Padding" Value="10"/>
         <Setter Property="CornerRadius" Value="8,8,0,0"/>
