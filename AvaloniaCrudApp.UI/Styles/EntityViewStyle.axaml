@@ -39,10 +39,11 @@
 
                             <TextBlock Name="PART_InputGestureText"
                                        Grid.Column="2"
-                                       Text="{TemplateBinding InputGesture}"
+                                       Text="{Binding InputGesture, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}}"
                                        VerticalAlignment="Center"
                                        Margin="16,0,0,0"
-                                       Opacity="0.5" />
+                                       Opacity="0.5" 
+                                       FontSize="{TemplateBinding FontSize}"/>
 
                             <!-- <Path Name="PART_ChevronPresenter"
                                   Grid.Column="3"
