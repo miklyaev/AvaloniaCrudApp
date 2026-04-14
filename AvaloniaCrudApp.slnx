@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="AvaloniaCrudApp.UI/AvaloniaCrudApp.UI.csproj" />
+  <Project Path="Bus/Bus.csproj" />
   <Project Path="DbService/DbService.csproj" />
 </Solution>

@@ -10,9 +10,9 @@ using AvaloniaCrudApp.UI.Services;
 using Serilog;
 using Dock.Model.Core;
 using AvaloniaCrudApp.UI.Infrastructure;
-using System;
-using System.Threading.Tasks;
-
+using Bus;
+using MassTransit;
+using System;using System.Threading.Tasks;
 namespace AvaloniaCrudApp.UI.Infrastructure;
 
 public static class ServiceConfigurator
@@ -40,18 +40,32 @@ public static class ServiceConfigurator
         services.AddScoped<AuthorRepository>();
         services.AddScoped<BookRepository>();
 
+        // Bus
+        services.AddBusServices(config);
+
         // Services
         services.AddScoped<IDialogService, DialogService>();
         services.AddScoped<IImportExportService, ImportExportService>();
-
         // ViewModels
         services.AddScoped<AuthorsViewModel>();
         services.AddScoped<BooksViewModel>();
         services.AddScoped<TreeViewModel>();
-        services.AddScoped<MenuViewModel>();
-        services.AddScoped<MainWindowViewModel>();
-
-        // Factory for MainLayoutViewModel
+        services.AddScoped<MenuViewModel>(sp => 
+        {
+            var importExport = sp.GetRequiredService<IImportExportService>();
+            var dialog = sp.GetRequiredService<IDialogService>();
+            var bus = sp.GetRequiredService<IBusService>();
+            return new MenuViewModel(importExport, dialog, bus);
+        });
+        services.AddScoped<MainWindowViewModel>(sp =>
+        {
+            var mainLayout = sp.GetRequiredService<MainLayoutViewModel>();
+            var menu = sp.GetRequiredService<MenuViewModel>();
+            var dbContext = sp.GetRequiredService<LearnDbContext>();
+            var busService = sp.GetRequiredService<IBusService>();
+            var busControl = sp.GetRequiredService<IBusControl>();
+            return new MainWindowViewModel(mainLayout, menu, dbContext, busService, busControl);
+        });        // Factory for MainLayoutViewModel
         services.AddScoped<MainLayoutViewModel>(sp =>
         {
             var treeVm = sp.GetRequiredService<TreeViewModel>();

@@ -10,5 +10,7 @@
             <Separator/>
             <MenuItem Header="Закрыть" Command="{Binding CloseCommand}"/>
         </MenuItem>
-    </Menu>
-</UserControl>
+        <MenuItem Header="Шина">
+            <MenuItem Header="Отправка сообщения в Rabbit MQ" Command="{Binding SendRabbitMqMessageCommand}"/>
+        </MenuItem>
+    </Menu></UserControl>

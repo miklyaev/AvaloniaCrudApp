@@ -16,11 +16,24 @@
         <vm:MainWindowViewModel/>
     </Design.DataContext>
 
-    <Grid RowDefinitions="Auto, *">
+    <Grid RowDefinitions="Auto, *, Auto">
         <!-- Меню -->
         <views:MenuView Grid.Row="0" DataContext="{Binding Menu}"/>
         
         <!-- Основной лейаут -->
         <views:MainLayoutView Grid.Row="1" DataContext="{Binding MainLayout}"/>
-    </Grid>
-</Window>
+
+        <!-- Панель статуса -->
+        <Border Grid.Row="2" Background="#2D2D2D" BorderBrush="#3E3E3E" BorderThickness="0,1,0,0" Padding="5">
+            <StackPanel Orientation="Horizontal" Spacing="20">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                    <Ellipse Width="8" Height="8" Fill="{Binding DbStatusColor}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding DbStatus}" FontSize="12" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                    <Ellipse Width="8" Height="8" Fill="{Binding RabbitMqStatusColor}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding RabbitMqStatus}" FontSize="12" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid></Window>

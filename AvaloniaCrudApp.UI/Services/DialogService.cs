@@ -58,4 +58,14 @@ public class DialogService : IDialogService
         var view = new BookDialogView { DataContext = vm };
         return await view.ShowDialog<TBook>(owner);
     }
+
+    public async Task<string?> ShowRabbitMqMessageDialogAsync(string title)
+    {
+        var owner = GetMainWindow();
+        if (owner == null) return null;
+
+        var vm = new RabbitMqMessageDialogViewModel(title);
+        var view = new RabbitMqMessageDialogView { DataContext = vm };
+        return await view.ShowDialog<string?>(owner);
+    }
 }

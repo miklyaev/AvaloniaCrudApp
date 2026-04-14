@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaCrudApp.UI.ViewModels.Dialogs"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        x:Class="AvaloniaCrudApp.UI.Views.Dialogs.RabbitMqMessageDialogView"
+        x:DataType="vm:RabbitMqMessageDialogViewModel"
+        Title="{Binding Title}"
+        Width="400"
+        Height="300"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBox Grid.Row="0"
+                 Text="{Binding Message}"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 Watermark="  Введите сообщение для RabbitMQ..."
+                 BorderBrush="Gray"
+                 BorderThickness="1"
+                 Padding="0" />
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10"
+                    Margin="0,10,0,0">
+            <Button Content="Отправить"
+                    Command="{Binding SendCommand}"
+                    Classes="accent" />
+            <Button Content="Отмена"
+                    Command="{Binding CancelCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>
